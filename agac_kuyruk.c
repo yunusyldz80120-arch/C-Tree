@@ -10,12 +10,15 @@ struct Dugum{
 
 struct Dugum *addAgac(int veri){
 
+
+     if(new == NULL){return NULL;}
+
     struct Dugum *new = malloc(sizeof(struct Dugum));
     new -> veri = veri;
     new -> sol = NULL;
     new -> sag = NULL;
 
-    if(new == NULL){return NULL;}
+    
 
     return new;
 

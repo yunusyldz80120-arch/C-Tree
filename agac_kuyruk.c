@@ -3,76 +3,99 @@
 
 struct Dugum{
 
-    int veri;
-    struct Dugum *sol;
-    struct Dugum *sag;
+    int data;
+    struct Dugum *left;
+    struct Dugum *right;
+
 };
-
-struct Dugum *addAgac(int veri){
-
-
-     if(new == NULL){return NULL;}
-
-    struct Dugum *new = malloc(sizeof(struct Dugum));
-    new -> veri = veri;
-    new -> sol = NULL;
-    new -> sag = NULL;
-
+struct Dugum *addDugum(int data){
     
+    struct Dugum *new = malloc(sizeof(struct Dugum));
+    new -> data = data;
+    new -> left = NULL;
+    new -> right = NULL;
+
+    if(new == NULL){
+
+        return NULL; // Insufficient memory error
+    }
 
     return new;
-
 }
-void Preorder(struct Dugum *kok){
+void delete(struct Dugum *kok){ // delete tree
 
     if(kok == NULL){
 
         return;
     }
-    printf("%d-",kok->veri);
-    Preorder(kok->sol);
-    Preorder(kok->sag);
-
+    delete(kok -> left);
+    delete(kok -> right);
+    free(kok);
 
 }
-#define MAX 100
+void Preorder(struct Dugum *kok){ //root -> left -> right
 
-void levelOrder(struct Dugum *kok){
+    if(kok == NULL){
 
-    if(kok == NULL){return;}
-
-    struct Dugum *kuyruk[MAX];
-
-    int front = 0;
-    int rear = 0;
-
-    kuyruk[rear++] = kok;
-
-    while(front < rear){  //front ve rear birbirine eşit olunca kuyruk boşalmış demektir.
-
-        struct Dugum *d = kuyruk[front++];
-        printf("%d ",d->veri);
-
-        if(d->sol != NULL) kuyruk[rear++] = d->sol;
-        if(d->sag != NULL) kuyruk[rear++] = d->sag;
+        return;
     }
+    printf("%d-", kok->data);
+    Preorder(kok->left);
+    Preorder(kok->right);
+
 }
+void Inorder(struct Dugum *kok){ //left -> root -> right
+
+    if(kok == NULL){
+
+        return;
+    }
+
+    Inorder(kok->left);
+    printf("%d-",kok->data);
+    Inorder(kok->right);
+
+}
+void Postorder(struct Dugum *kok){
+
+    if(kok == NULL){
+
+        return;
+    }
+    Postorder(kok->left);
+    Postorder(kok->right);
+    printf("%d-",kok->data);
+
+}
+
 
 int main(void){
 
-    struct Dugum *root = addAgac(1);
 
-    root -> sol = addAgac(2);
-    root -> sag = addAgac(3);
+    // Create Tree
 
-    root -> sol -> sol = addAgac(4);
-    root -> sol -> sag = addAgac(5);
+    struct Dugum *root = addDugum(2); 
 
-    root -> sag -> sag = addAgac(6);
-    root -> sag -> sol = addAgac(7);
+    root -> left  = addDugum(128);
+    root -> right = addDugum(64);
 
+    root -> left -> left  = addDugum(40);
+    root -> left -> right = addDugum(58);
+
+    root -> right -> right = addDugum(77);
+    root -> right -> left  = addDugum(69);
+
+    //---------------Println()--------------------------
+
+    //printf("Root  : %d\n",root->data);
+    //printf("left  : %d\n",root->left->data);
+    //printf("Right : %d\n",root->right->data);
+
+    //delete(root);
     //Preorder(root);
-    levelOrder(root);
+    //Inorder(root);
+    Postorder(root);
+
 
 
     return 0;

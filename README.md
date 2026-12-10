@@ -59,10 +59,10 @@ A binary tree is a hierarchical data structure in which each node has at most tw
 Each node is represented using the following structure:
 
 ```c
-struct Dugum {
+struct node {
     int data;
-    struct Dugum *left;
-    struct Dugum *right;
+    struct node *left;
+    struct node *right;
 };
 ```
 

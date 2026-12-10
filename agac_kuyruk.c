@@ -1,16 +1,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct Dugum{
+struct node{
 
     int data;
-    struct Dugum *left;
-    struct Dugum *right;
+    struct node *left;
+    struct node *right;
 
 };
-struct Dugum *addDugum(int data){
+struct node *addnode(int data){
     
-    struct Dugum *new = malloc(sizeof(struct Dugum));
+    struct node *new = malloc(sizeof(struct node));
     new -> data = data;
     new -> left = NULL;
     new -> right = NULL;
@@ -22,7 +22,7 @@ struct Dugum *addDugum(int data){
 
     return new;
 }
-void delete(struct Dugum *kok){ // delete tree
+void delete(struct node *kok){ // delete tree
 
     if(kok == NULL){
 
@@ -33,7 +33,7 @@ void delete(struct Dugum *kok){ // delete tree
     free(kok);
 
 }
-void Preorder(struct Dugum *kok){ //root -> left -> right
+void Preorder(struct node *kok){ //root -> left -> right
 
     if(kok == NULL){
 
@@ -44,7 +44,7 @@ void Preorder(struct Dugum *kok){ //root -> left -> right
     Preorder(kok->right);
 
 }
-void Inorder(struct Dugum *kok){ //left -> root -> right
+void Inorder(struct node *kok){ //left -> root -> right
 
     if(kok == NULL){
 
@@ -56,7 +56,7 @@ void Inorder(struct Dugum *kok){ //left -> root -> right
     Inorder(kok->right);
 
 }
-void Postorder(struct Dugum *kok){
+void Postorder(struct node *kok){
 
     if(kok == NULL){
 
@@ -74,16 +74,16 @@ int main(void){
 
     // Create Tree
 
-    struct Dugum *root = addDugum(2); 
+    struct node *root = addnode(2); 
 
-    root -> left  = addDugum(128);
-    root -> right = addDugum(64);
+    root -> left  = addnode(128);
+    root -> right = addnode(64);
 
-    root -> left -> left  = addDugum(40);
-    root -> left -> right = addDugum(58);
+    root -> left -> left  = addnode(40);
+    root -> left -> right = addnode(58);
 
-    root -> right -> right = addDugum(77);
-    root -> right -> left  = addDugum(69);
+    root -> right -> right = addnode(77);
+    root -> right -> left  = addnode(69);
 
     //---------------Println()--------------------------
 

@@ -78,7 +78,7 @@ struct node {
 
 ```text
 +-------------------------------+
-|   left   |   data   |   right    |
+|   left   |   data   |   right |
 +-------------------------------+
      |                    |
      v                    v
